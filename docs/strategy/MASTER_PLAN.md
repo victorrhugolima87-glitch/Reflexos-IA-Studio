@@ -2,9 +2,9 @@
 
 | Campo | Registro |
 |---|---|
-| Versão | v0.1 — Rascunho estratégico |
+| Versão | v0.1 — referência estratégica principal adotada (DP-17) |
 | Data | 30/11/2026 |
-| Status | Proposta para aprovação, condicionada à auditoria documental geral |
+| Status | Adotado como referência estratégica principal em 15/12/2026 (DP-17); propostas técnicas e decisões internas permanecem sujeitas a ratificação |
 | Responsável pela aprovação | Diretor humano do projeto |
 | Abrangência | Estratégia, produto, formação profissional, identidade, governança e evolução comercial |
 
@@ -174,7 +174,7 @@ Piloto candidato do ROADMAP: oito briefings, dois por pilar. Comparar manual/ass
 
 ## 9. Governança documental
 
-O MASTER_PLAN orienta estratégia e prioridades; não substitui contratos, schemas, código, políticas operacionais ou identidade específica. Após aprovação, será a referência estratégica principal; nesta v0.1 não revoga decisões nem resolve contradições por decreto.
+O MASTER_PLAN orienta estratégia e prioridades; não substitui contratos, schemas, código, políticas operacionais ou identidade específica. A versão v0.1 foi adotada como referência estratégica principal em 15/12/2026, conforme DP-17. Essa adoção define a hierarquia documental, mas não ratifica automaticamente propostas técnicas, ADRs, metas, cronograma, contratos ou decisões futuras. Conflitos nos domínios especializados devem ser registrados e resolvidos formalmente, sem alterar silenciosamente o escopo estratégico.
 
 | Documento | Fonte de verdade por domínio | Quando atualizar |
 |---|---|---|
@@ -223,7 +223,7 @@ Classificações: A = aprovada explicitamente como diretriz pelo usuário; P = p
 | MP03 | Canal como laboratório, formação Full Stack e potencial SaaS condicionado | A | Solicitação §§2,7 |
 | MP04 | Quatro pilares, narrativa natural, rigor, originalidade e direitos | A | Solicitação §5 e diretrizes editoriais explícitas |
 | MP05 | Aprovação humana crítica, custos, segurança e qualidade | A | Solicitação §4; gates específicos P/H |
-| MP06 | MASTER_PLAN como referência estratégica, v0.1 condicionado a auditoria | A | Solicitação §§9,12; aprovação do conteúdo ainda H |
+| MP06 | MASTER_PLAN v0.1 como referência estratégica principal | A | DP-17 aprovada em 15/12/2026; propostas técnicas e metas internas continuam sujeitas a ratificação |
 | MP07 | Monólito modular, SQLite, worker, contratos JSON, stack candidata | P/H/T | ADR-001–003; A01/A04 |
 | MP08 | Três agentes, orquestrador determinístico, storyboard serviço e fronteira MVP | P/H | ARCH §6; AGENTS §2; A01 |
 | MP09 | H1/H2, invalidação, manifesto e estado completed | P/H/I | ADR-004, A01/A04; WF revisado |
@@ -252,7 +252,7 @@ Classificações: A = aprovada explicitamente como diretriz pelo usuário; P = p
 | MP-A07 (proposta) | Governança, nomes canônicos e adoção de WORKFLOW_REVISADO | Auditoria geral e atualização cruzada |
 | MP-A08 (proposta) | Identidade visual final e biblioteca reutilizável | Masters, direitos e testes de mídia |
 | MP-A09 (proposta) | Oferta comercial e go/no-go SaaS | Evidência de mercado, custos, segurança e direitos |
-| MP-A10 (proposta) | Aprovação definitiva do MASTER_PLAN | Auditoria geral e registro explícito de aprovação |
+| MP-A10 | Adoção do MASTER_PLAN v0.1 como referência estratégica principal | Aprovada em 15/12/2026 por DP-17; não equivale à aprovação automática das propostas técnicas internas |
 
 ## 12. Fontes e relatório de inconsistências
 
@@ -300,7 +300,7 @@ Achados adicionais de consolidação (novos IDs MP-I, não substituir registro a
 
 | ID | Natureza / evidência | Proposta de resolução |
 |---|---|---|
-| MP-I01 | Lacuna de fonte: PROJECT e planejamento anterior indisponíveis | Recuperar versões originais; bloquear aprovação definitiva; não presumir contradição |
+| MP-I01 | Lacuna de fonte: planejamento central histórico não recuperado; PROJECT.md v0.2.0 está disponível | DP-17 resolve a hierarquia ao adotar MASTER_PLAN v0.1 como referência estratégica; preservar a ausência histórica e não alegar equivalência ou reconstrução |
 | MP-I02 | Ambiguidade de nomenclatura: solicitação chama orquestrador de agente, AGENTS §2 define serviço | Preservar serviço determinístico; termo funcional apenas; não adicionar LLM |
 | MP-I03 | Catálogo estratégico solicitado lista nove papéis, AGENTS §2 inclui storyboard separado | Preservar serviço MVP; diretor visual é futuro; não fundir sem ADR |
 | MP-I04 | EDITORIAL_SKILL v1.0.0 ainda proposta; nome anterior EDITORIAL_GUIDELINES | Ratificar nome e status; versão numérica não equivale a aprovação |
@@ -313,17 +313,17 @@ Não se identificou contradição estratégica material entre as diretrizes expl
 
 ## 13. Próximos passos e condição de aprovação
 
-1. Recuperar PROJECT.md e planejamento central original ou registrar decisão humana explícita de reconstrução, com lacunas e fontes.
+1. DP-17 foi aprovada em 15/12/2026: adotar MASTER_PLAN v0.1 como referência estratégica principal. O planejamento central histórico não foi recuperado; registrar a lacuna sem presumir reconstrução ou equivalência.
 2. Realizar auditoria documental geral confrontando requisitos, versões, ADRs, contratos, gates e perfil editorial.
 3. Resolver I01–I16 e MP-I01–08 por prioridade; ratificar A01–A06 e aprovações adicionais pertinentes.
-4. Registrar baseline em Git, preservar versões e atualizar referências cruzadas. Só então promover o MASTER_PLAN mediante aprovação humana.
+4. Registrar a decisão e a hierarquia em Git, preservar versões e atualizar referências cruzadas. A adoção estratégica está aprovada; a baseline técnica integrada só poderá ser promovida após resolver as inconsistências críticas e ratificar as decisões pertinentes.
 5. Executar F1/F2 incrementalmente com mocks; não acionar APIs pagas antes de aprovação de orçamento, compatibilidade e controles. Avançar F3–F5 por gates e registrar evidências.
 6. Autorizar audiovisual e eventual SaaS apenas com resultados e decisão de negócio demonstráveis.
 
-**Parecer:** v0.1 é rascunho estratégico utilizável para revisão e alinhamento, não baseline definitiva. Nenhum documento anterior foi alterado. Nenhum teste de software, API, agente, renderização ou validação Mermaid foi executado; nenhuma métrica real foi coletada. A criação deste documento não comprova implementação, aprovação de ADR, desempenho, receita ou lançamento.
+**Parecer:** v0.1 foi adotado como referência estratégica principal em 15/12/2026 (DP-17). Essa aprovação não transforma as propostas internas em decisões técnicas ratificadas nem constitui baseline técnica integrada. O planejamento central histórico permanece não recuperado. Nenhum teste de software, API, agente, renderização ou validação Mermaid foi executado; nenhuma métrica real foi coletada. A adoção documental não comprova implementação, desempenho, receita ou lançamento.
 
 ### Histórico de versões
 
 | Versão | Data | Alteração | Aprovação |
 |---|---|---|---|
-| v0.1 | 30/11/2026 | Consolidação estratégica, inventário, indicadores e registro de decisões | Pendente de auditoria geral e aprovação humana |
+| v0.1 | 30/11/2026 | Consolidação estratégica, inventário, indicadores e registro de decisões | Adoção como referência estratégica principal aprovada em 15/12/2026 (DP-17); propostas técnicas internas permanecem pendentes |
