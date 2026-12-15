@@ -402,5 +402,6 @@ Aprovadas: somente diretrizes explicitamente fornecidas pelo responsável (modul
 | D08 | Schemas, transações, lease, idempotência, recuperação e exportação consistente | Dependente de implementação |
 | D09 | Execução audiovisual separada, gates futuros, publicação manual e SaaS | Proposta para fases futuras |
 | D10 | Reconciliação histórica integral com o planejamento central anterior | Pendente: documento histórico não recuperado; DP-17 estabelece MASTER_PLAN v0.1 como referência estratégica substituta sem alegar equivalência |
+| D11 | Adoção do MASTER_PLAN v0.1 como referência estratégica principal | Aprovada em 15/12/2026 por DP-17; não ratifica stack, ADRs, contratos, workflow ou políticas operacionais |
 
 A revisão v0.2.1 permanece proposta e não aprova ADRs, stack, política de retry, orçamento ou contratos. ARCHITECTURE.md v0.2.0 e AGENTS.md v0.2.0 foram alinhados à DP-17 e à sequência de contratos, persistência, mocks, controles e integrações autorizadas. Não há evidência de APIs executadas, agentes implementados, testes automatizados realizados ou renderização dos diagramas Mermaid. A revisão dos diagramas foi textual e semântica. WORKFLOW v0.1.0 permanece preservado como referência histórica na Biblioteca; a versão v0.2.1 é a candidata consolidada no repositório, aguardando ratificação humana.
