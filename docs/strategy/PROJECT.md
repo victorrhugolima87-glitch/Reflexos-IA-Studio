@@ -221,7 +221,7 @@ Proposta de procedimento: registrar alteração, motivação, impacto sobre requ
 
 ## 20. Estado real e ressalvas da consolidação
 
-- **Documentação disponível no repositório:** MASTER_PLAN.md v0.1 (adotado por DP-17), PROJECT.md v0.2.0, ARCHITECTURE.md v0.1.0, AGENTS.md v0.1.0, WORKFLOW.md v0.2.0 (revisão proposta, não aprovada), EDITORIAL_SKILL.md v1.0.0, ROADMAP.md v0.1.0 e relatórios de auditoria.
+- **Documentação disponível no repositório:** MASTER_PLAN.md v0.1 (adotado por DP-17), PROJECT.md v0.2.1 (esta revisão), ARCHITECTURE.md v0.1.0, AGENTS.md v0.1.0, WORKFLOW.md v0.2.0 (revisão proposta, não aprovada), EDITORIAL_SKILL.md v1.0.0, ROADMAP.md v0.1.0 e relatórios de auditoria.
 - **Lacuna histórica:** o planejamento central anterior não foi recuperado. A decisão DP-17 registra a adoção do MASTER_PLAN.md v0.1 como referência estratégica substituta, sem alegar reprodução ou equivalência com o documento ausente.
 - **Conciliação pendente:** os documentos existentes foram inventariados e confrontados na auditoria geral. Permanecem correções cruzadas e decisões técnicas pendentes, especialmente contratos, persistência, workflow, segurança, custos, piloto e métricas.
 - **Implementação:** não foi inspecionado repositório de código nem executado teste de software. Todos os requisitos e critérios deste documento descrevem o produto pretendido, não funcionalidades comprovadamente entregues.
