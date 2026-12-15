@@ -42,7 +42,7 @@ Permanecem pendentes, conforme a auditoria geral:
 - contratos completos de briefing, pesquisa, roteiro, revisão, aprovação e exportação;
 - política de custos, moeda, tetos, reservas e autorização de chamadas pagas;
 - política de retry, retomada, idempotência e reconciliação de cobranças;
-- promoção formal do WORKFLOW v0.2.0 como workflow canônico;
+- promoção formal do WORKFLOW v0.2.1 como workflow canônico;
 - definições finais de rubrica, duração, amostra piloto e metas de desempenho;
 - controles técnicos de segurança e preparação para qualquer acesso remoto;
 - biblioteca audiovisual, renderização, publicação automatizada e SaaS.
