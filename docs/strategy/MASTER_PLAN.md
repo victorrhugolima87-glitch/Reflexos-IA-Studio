@@ -91,7 +91,7 @@ Diagrama estratégico, não máquina de estados nem autorização de retorno aut
 
 ### 4.3 Gates e princípios operacionais
 
-Fluxo candidato de referência: briefing → Research → Script → Review pass → H1 humano → Storyboard → H2 humano → pacote validado. Aprovações vinculadas às versões exatas e dependências vigentes; nova versão invalida derivados quando aplicável. Correção editorial e falha técnica são distintas; tentativas limitadas, sem loops infinitos. A revisão WORKFLOW_REVISADO v0.2.0 propõe duas novas tentativas técnicas, duas rodadas editoriais cumulativas, reconciliação de cobrança incerta e retomada autorizada; valores e contratos ainda dependem de ratificação. O arquivo original não é substituído por este plano.
+Fluxo candidato de referência: briefing → Research → Script → Review pass → H1 humano → Storyboard → H2 humano → pacote validado. Aprovações vinculadas às versões exatas e dependências vigentes; nova versão invalida derivados quando aplicável. Correção editorial e falha técnica são distintas; tentativas limitadas, sem loops infinitos. A revisão WORKFLOW_REVISADO v0.2.0 foi consolidada no repositório como `docs/technical/WORKFLOW.md` v0.2.1, ainda candidata e não aprovada como baseline operacional. Ela propõe duas novas tentativas técnicas, duas rodadas editoriais cumulativas, reconciliação de cobrança incerta e retomada autorizada; valores e contratos ainda dependem de ratificação. O original v0.1.0 foi preservado em `docs/audits/WORKFLOW_v0.1.0_ARCHIVE.md`.
 
 Antes de chamada paga, autorizar orçamento por execução e mês, limitar tokens/tempo/concorrência e reservar custo máximo plausível. Contabilizar gastos confirmados, reservas e incertezas sem dupla contagem; impedir novas chamadas que excedam limite. Cancelamento não garante reversão de cobrança externa. Repetir exportação não deve disparar IA. Segurança por privilégio mínimo, segredos fora do Git, fontes externas tratadas como dados, controle de acesso, backup e restauração. Detalhes pertencem a ARCHITECTURE e WORKFLOW.
 
@@ -186,7 +186,7 @@ O MASTER_PLAN orienta estratégia e prioridades; não substitui contratos, schem
 | EDITORIAL_SKILL.md | Perfil editorial, visual, narrativo e direitos | Mudança editorial aprovada |
 | ROADMAP.md | Ordem, backlog, gates de entrega, estudo e prazos | Replanejamento conforme evidências |
 
-WORKFLOW_REVISADO.md é revisão candidata de WORKFLOW, não fonte operacional canônica automaticamente. RELATORIO_AUDITORIA_WORKFLOW.md registra achados e aprovações; preservá-lo como histórico. EDITORIAL_GUIDELINES.md foi nome planejado anterior; propor referência única EDITORIAL_SKILL.md após ratificação. Evitar copiar prompts, schemas e diagramas completos entre documentos; apontar para a seção responsável.
+WORKFLOW.md v0.2.1 é a revisão candidata consolidada a partir de WORKFLOW_REVISADO.md v0.2.0; não é fonte operacional canônica até ratificação humana. WORKFLOW v0.1.0 foi preservado em `docs/audits/WORKFLOW_v0.1.0_ARCHIVE.md`. RELATORIO_AUDITORIA_WORKFLOW.md registra achados e propostas; preservá-lo como histórico. EDITORIAL_GUIDELINES.md foi nome planejado anterior; propor referência única EDITORIAL_SKILL.md após ratificação. Evitar copiar prompts, schemas e diagramas completos entre documentos; apontar para a seção responsável.
 
 Processo proposto: registrar issue com motivo, origem, documentos afetados, risco, proposta, responsável e critérios; confrontar versões vigentes; resolver conflito com responsável humano e revisão técnica; registrar ADR para decisão arquitetural; atualizar documentos afetados na mesma revisão de Git; preservar anteriores no histórico; executar verificações aplicáveis e registrar evidência. Sem aprovação, alteração continua proposta. Em conflito não resolvido, bloquear baseline e etapa afetada; não escolher documento só por data ou número de versão. Segurança e direitos não podem ser contornados por meta de prazo.
 
@@ -265,13 +265,14 @@ Fontes locais identificadas e examinadas nesta revisão (ver também o relatóri
 | ARCHITECTURE.md | 0.1.0, proposta | Escopo, módulos, stack, dados, API, ADRs (§§1–15) |
 | AGENTS.md | 0.1.0, proposta | Catálogo, contratos, ferramentas e ordem (§§1–16) |
 | WORKFLOW.md | 0.1.0, proposta | Fluxo original, gates e estados (§§1–16) |
-| WORKFLOW_REVISADO.md | 0.2.0, revisão proposta | Guardas, falhas, custos, dependências e critérios (§§1–16) |
+| WORKFLOW.md | 0.2.1, revisão candidata não aprovada; derivada de WORKFLOW_REVISADO.md v0.2.0 | Guardas, falhas, custos, dependências e critérios (§§1–16) |
+| docs/audits/WORKFLOW_v0.1.0_ARCHIVE.md | 0.1.0, arquivo histórico preservado | Fluxo original, antes da revisão (§§1–16) |
 | RELATORIO_AUDITORIA_WORKFLOW.md | Sem versão própria declarada; audita 0.1.0 e propõe 0.2.0 | I01–I16 e A01–A06 |
 | EDITORIAL_SKILL.md | 1.0.0, proposta | Identidade, perfil, direitos, E01–E09 (§§1–16) |
 | ROADMAP.md | 0.1.0, proposta | F0–F10, R00–R14, indicadores, piloto (§§1–12) |
 | Solicitação atual e diretrizes permanentes do projeto | Sem versão de arquivo | Estratégia explicitamente requerida; conversa central disponível no contexto atual |
 
-Indisponíveis: PROJECT.md integral e arquivo/conversa anterior integral do planejamento estratégico central. Não localizados nos arquivos locais disponíveis; menções indiretas não substituem leitura. Não se pode afirmar compatibilidade integral nem inventar requisitos ausentes. Também não foram disponibilizados masters de identidade visual, código-fonte, logs, faturas, resultados de testes ou aprovações formais de ADR. A auditoria geral continua necessária. A busca de fontes anterior consta do relatório; esta revisão usa os arquivos locais e a conversa visível, não afirma acesso a toda fonte privada possível.
+Disponível: PROJECT.md v0.2.1 integral no repositório. Não recuperado: arquivo/conversa anterior integral do planejamento estratégico central. A DP-17 adota MASTER_PLAN v0.1 como referência estratégica substituta sem alegar reconstrução ou equivalência. Não se pode afirmar compatibilidade histórica integral nem inventar requisitos ausentes. Também não foram disponibilizados masters de identidade visual, código-fonte, logs, faturas, resultados de testes ou aprovações formais de ADR. A auditoria geral continua necessária. A busca de fontes anterior consta do relatório; esta revisão usa os arquivos locais e a conversa visível, não afirma acesso a toda fonte privada possível.
 
 ### 12.2 Inconsistências e lacunas
 
@@ -300,7 +301,7 @@ Achados adicionais de consolidação (novos IDs MP-I, não substituir registro a
 
 | ID | Natureza / evidência | Proposta de resolução |
 |---|---|---|
-| MP-I01 | Lacuna de fonte: planejamento central histórico não recuperado; PROJECT.md v0.2.0 está disponível | DP-17 resolve a hierarquia ao adotar MASTER_PLAN v0.1 como referência estratégica; preservar a ausência histórica e não alegar equivalência ou reconstrução |
+| MP-I01 | Lacuna de fonte: planejamento central histórico não recuperado; PROJECT.md v0.2.1 está disponível | DP-17 resolve a hierarquia ao adotar MASTER_PLAN v0.1 como referência estratégica; preservar a ausência histórica e não alegar equivalência ou reconstrução |
 | MP-I02 | Ambiguidade de nomenclatura: solicitação chama orquestrador de agente, AGENTS §2 define serviço | Preservar serviço determinístico; termo funcional apenas; não adicionar LLM |
 | MP-I03 | Catálogo estratégico solicitado lista nove papéis, AGENTS §2 inclui storyboard separado | Preservar serviço MVP; diretor visual é futuro; não fundir sem ADR |
 | MP-I04 | EDITORIAL_SKILL v1.0.0 ainda proposta; nome anterior EDITORIAL_GUIDELINES | Ratificar nome e status; versão numérica não equivale a aprovação |
