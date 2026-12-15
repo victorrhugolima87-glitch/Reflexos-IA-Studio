@@ -249,7 +249,7 @@ Classificações: A = aprovada explicitamente como diretriz pelo usuário; P = p
 | A04 | Contratos, dados, API, reservas e versionamento | Revisão técnica e schemas acordados |
 | A05 | Qualidade, duração, rubrica e corpus/piloto | Calibrar com amostras humanas |
 | A06 | Roadmap, ordem detalhada e evolução audiovisual | Ratificar fases e dependências |
-| MP-A07 (proposta) | Governança, nomes canônicos e adoção de WORKFLOW_REVISADO | Auditoria geral e atualização cruzada |
+| MP-A07 (proposta) | Ratificação do WORKFLOW.md v0.2.1 como workflow operacional canônico e definição de nomenclatura | Revisão cruzada, decisão humana e sincronização dos contratos |
 | MP-A08 (proposta) | Identidade visual final e biblioteca reutilizável | Masters, direitos e testes de mídia |
 | MP-A09 (proposta) | Oferta comercial e go/no-go SaaS | Evidência de mercado, custos, segurança e direitos |
 | MP-A10 | Adoção do MASTER_PLAN v0.1 como referência estratégica principal | Aprovada em 15/12/2026 por DP-17; não equivale à aprovação automática das propostas técnicas internas |
@@ -305,7 +305,7 @@ Achados adicionais de consolidação (novos IDs MP-I, não substituir registro a
 | MP-I02 | Ambiguidade de nomenclatura: solicitação chama orquestrador de agente, AGENTS §2 define serviço | Preservar serviço determinístico; termo funcional apenas; não adicionar LLM |
 | MP-I03 | Catálogo estratégico solicitado lista nove papéis, AGENTS §2 inclui storyboard separado | Preservar serviço MVP; diretor visual é futuro; não fundir sem ADR |
 | MP-I04 | EDITORIAL_SKILL v1.0.0 ainda proposta; nome anterior EDITORIAL_GUIDELINES | Ratificar nome e status; versão numérica não equivale a aprovação |
-| MP-I05 | WORKFLOW original e revisado coexistem; ROADMAP usa revisão candidata | Manter original e revisão até aprovação; registrar baseline e sincronizar contratos |
+| MP-I05 | WORKFLOW v0.1.0 preservado como arquivo histórico; WORKFLOW.md v0.2.1 é candidato consolidado derivado da revisão v0.2.0 | Preservar arquivo histórico; ratificar v0.2.1 antes de declará-lo workflow operacional canônico e sincronizar contratos |
 | MP-I06 | Biblioteca audiovisual pedida como diretriz mas sem especificação detalhada nas fontes | Planejar módulo futuro e critérios de proveniência; não ampliar MVP |
 | MP-I07 | Indicadores ROADMAP focados em pré-produção; solicitação inclui vídeo final e comercial | Separar métricas por fase e denominadores; valores adicionais são propostas |
 | MP-I08 | Cronograma do ROADMAP pressupõe F0 resolvida, porém fontes ausentes | Não iniciar contagem como compromisso; reestimar depois da governança |
