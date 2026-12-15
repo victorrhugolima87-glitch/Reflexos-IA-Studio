@@ -6,7 +6,7 @@ Versão: 0.1.0 | Status: proposta para aprovação | Data: 30/11/2026
 
 Transformar a especificação do Reflexos AI Studio em entregas incrementais: primeiro pré-produção editorial assistida, depois automação audiovisual e, se validada a demanda, SaaS. O Reflexos do Sucesso é o laboratório de aplicação; o desenvolvimento é também formação profissional Full Stack. Não confundir documentação, código escrito, software testado e produto validado.
 
-Referências locais consultadas para este plano: ARCHITECTURE.md v0.1.0 (§1–6, 13–15), AGENTS.md v0.1.0 (§14–16 e catálogo de responsabilidades), WORKFLOW.md v0.1.0 (estrutura), WORKFLOW_REVISADO.md v0.2.0 (§13–16), RELATORIO_AUDITORIA_WORKFLOW.md (I01–I16, A01–A06), EDITORIAL_SKILL.md v1.0.0 (§14–16). A versão revisada do fluxo é candidata, não substituição aprovada. PROJECT.md e planejamento estratégico central integral não estavam disponíveis entre os arquivos locais; recuperar e conferir antes de ratificar escopo. Não se presume seu conteúdo. Nenhum teste do produto foi executado neste trabalho.
+Referências consultadas: MASTER_PLAN.md v0.1 (adotado como referência estratégica principal pela DP-17 em 15/12/2026), PROJECT.md v0.2.0, ARCHITECTURE.md v0.1.0, AGENTS.md v0.1.0, WORKFLOW.md v0.2.0 (revisão proposta, não aprovada), EDITORIAL_SKILL.md v1.0.0, relatórios de auditoria e ROADMAP.md. O planejamento central histórico não foi recuperado; a ausência está registrada, sem alegação de reconstrução. No repositório, a revisão v0.2.0 está no caminho WORKFLOW.md; versões anteriores e cópias de trabalho também existem na Biblioteca e precisam de reconciliação de inventário. Nenhum teste do produto foi executado neste trabalho.
 
 ## 2. Estratégia e limites
 
@@ -36,7 +36,7 @@ Ordem proposta resolve I11: contratos, persistência e fluxo mínimo com mocks a
 
 | Fase | Entrega e tarefas | Competências | Gate de conclusão |
 |---|---|---|---|
-| F0 — Governança | Recuperar PROJECT e planejamento; comparar versões; ratificar A01–A06 e ADRs pertinentes; corrigir I11–I14; definir orçamento, escopo e corpus | requisitos, ADR, Git, critérios de aceite | fontes recuperadas/conferidas e decisões necessárias registradas; nenhuma pendência crítica sem responsável; sem chamadas pagas |
+| F0 — Governança | Registrar DP-17; consolidar inventário e hierarquia documental; reconciliar versões; resolver I11–I14 e achados críticos; ratificar A01–A06 e ADRs pertinentes; fechar contratos, orçamento, escopo e corpus | requisitos, ADR, Git, critérios de aceite | decisão estratégica registrada; fontes e versões rastreáveis; pendências críticas resolvidas ou formalmente bloqueadas com responsável; baseline técnica aprovada; sem chamadas pagas |
 | F1 — Fundação | Repositório, ambiente virtual, dependências fixadas, .env.example, .gitignore, API health, CRUD projects, schemas de briefing/artefatos, migrations, interface mínima | Python, funções, módulos, HTTP, JSON, SQL, DOM, Fetch, CRUD | instalação reproduzível; projeto criado/listado/editado; migration e testes de contrato passam; segredos fora do Git |
 | F2 — Orquestração simulada | Máquina de estados, worker local, fila persistida, mocks dos três agentes e storyboard, H1/H2 simulados, histórico, limites, idempotência, reservas e exportação simulada | classes, enums, transações, dependências, exceções, pytest, máquinas de estados | fluxo feliz sem API paga; bloqueios e retomada demonstrados; contratos e testes de segurança/resiliência aplicáveis passam |
 | F3 — Agentes reais | Prova de compatibilidade SDK; adaptador de IA/pesquisa; researcher, scriptwriter, reviewer; perfil editorial versionado; validação de evidências, custo e duração estimada | APIs, injeção de dependência, prompts, Pydantic, tratamento de rate limit, tokens | A03 autorizada; pesquisa rastreável; review pass precede H1; falhas e custos registrados; corpus inicial avaliado por humano |
@@ -58,7 +58,7 @@ Rotina sugerida: 30% estudo dirigido, 50% implementação, 20% testes/documenta�
 
 | ID | Tarefa | Dependência | Evidência |
 |---|---|---|---|
-| R00 | Recuperar referências e ratificar escopo | — | registro de decisão e matriz de fontes |
+| R00 | Registrar DP-17, reconciliar referências e ratificar escopo técnico | — | DECISION_LOG.md, matriz de fontes, inventário de versões e decisões pendentes |
 | R01 | Criar repositório, README, ambiente e .gitignore | R00 para baseline oficial | instalação limpa e commit |
 | R02 | API /health e teste HTTP | R01 | resposta local e pytest |
 | R03 | Schemas Project/Briefing e validação | R02 | testes de entrada válida/inválida |
@@ -74,7 +74,7 @@ Rotina sugerida: 30% estudo dirigido, 50% implementação, 20% testes/documenta�
 | R13 | Segurança, backup/restauração e regressão | R12 | WF-15,16 e suíte obrigatória |
 | R14 | Piloto, comparação e release MVP | R13,A05 | relatório e aceite humano |
 
-R00 bloqueia baseline oficial; exercícios locais descartáveis sem custos podem ser feitos enquanto se recuperam fontes, sem assumir ADR aprovado. Prioridades: P0 segurança e fluxo; P1 ergonomia; P2 melhorias opcionais. Cada issue registra fase, dependência, responsável, critérios, status e link de evidência. Estados do backlog: planejado, pronto, em andamento, revisão, bloqueado, concluído (distintos dos estados dos runs).
+R00 permanece parcialmente concluído: DP-17 está aprovada, mas a reconciliação documental e a ratificação da baseline técnica continuam pendentes. A ausência do planejamento central histórico não bloqueia a hierarquia, pois foi registrada formalmente; exercícios locais descartáveis sem custos podem ocorrer sem assumir ADR aprovado. Prioridades: P0 segurança e fluxo; P1 ergonomia; P2 melhorias opcionais. Cada issue registra fase, dependência, responsável, critérios, status e link de evidência. Estados do backlog: planejado, pronto, em andamento, revisão, bloqueado, concluído (distintos dos estados dos runs).
 
 ## 7. Definição de pronto e aceite MVP
 
@@ -130,6 +130,6 @@ Classificação: aprovadas como diretrizes — modularidade, aprendizado, MVP, q
 
 ## 12. Registro de progresso e próximos passos
 
-Estado inicial verificável: seis documentos técnicos locais existentes (incluindo revisão e relatório); PROJECT e planejamento integral não localizados. ROADMAP é proposta adicional. Não há evidências de implementação ou execução de testes nas fontes consultadas. Todas as fases ficam planejadas, F0 com bloqueio documental. Não atribuir porcentagem de software concluído a partir da quantidade de arquivos.
+Estado verificável em 15/12/2026: o repositório contém os documentos estratégicos, técnicos, editoriais e de auditoria; MASTER_PLAN v0.1 foi adotado como referência estratégica pela DP-17; o planejamento central histórico não foi recuperado. WORKFLOW.md no repositório está na versão 0.2.0, ainda proposta. A baseline técnica permanece pendente. Não há evidência de implementação do software ou testes executados; todas as fases de produto permanecem planejadas. Não atribuir porcentagem de software concluído pela quantidade de arquivos.
 
-Modelo de revisão semanal: fase e issue; objetivo; realizado; commit/PR; teste e resultado; custo confirmado/incerto; aprendizado; bloqueio; próxima ação; decisão humana. Atualizar roadmap quando houver evidência, preservar histórico e registrar mudanças arquiteturais em ADR. Próxima ação: recuperar PROJECT.md e planejamento central, validar A01–A06 e iniciar R01–R02 após ratificação; exercícios locais sem custos podem antecipar o aprendizado. Nenhuma integração externa ou renderização foi executada neste planejamento.
+Modelo de revisão semanal: fase e issue; objetivo; realizado; commit/PR; teste e resultado; custo confirmado/incerto; aprendizado; bloqueio; próxima ação; decisão humana. Atualizar roadmap quando houver evidência, preservar histórico e registrar mudanças arquiteturais em ADR. Próxima ação: reconciliar os documentos técnicos, resolver I11 e os achados de contrato/segurança/custo, ratificar A01–A06 e aprovar a baseline técnica antes de R01–R02 oficiais. Exercícios locais sem custos podem antecipar o aprendizado. Nenhuma integração externa ou renderização foi executada neste planejamento.
