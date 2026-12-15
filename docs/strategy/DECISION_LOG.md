@@ -7,7 +7,7 @@
 
 ## DP-17 — Adoção do MASTER_PLAN como referência estratégica principal
 
-<badge>APROVADA</badge>
+**Status: APROVADA**
 
 - **Decisão:** adotar oficialmente o arquivo `docs/strategy/MASTER_PLAN.md`, versão v0.1, como referência estratégica principal do Reflexos AI Studio.
 - **Data da aprovação:** 15/12/2026.
