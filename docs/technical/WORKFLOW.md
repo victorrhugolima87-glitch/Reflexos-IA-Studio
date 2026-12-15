@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Documento | WORKFLOW.md |
-| Versão | 0.2.0 |
-| Data | 27/11/2026 |
-| Status | Revisão documental proposta; não aprovada |
-| Referências | ARCHITECTURE.md v0.1.0; AGENTS.md v0.1.0; diretrizes permanentes disponíveis; PROJECT.md e planejamento central não localizados integralmente |
+| Versão | 0.2.1 |
+| Data | 15/12/2026 |
+| Status | Revisão candidata alinhada à DP-17; não aprovada como baseline operacional |
+| Referências | MASTER_PLAN.md v0.1 (DP-17); PROJECT.md v0.2.1; ARCHITECTURE.md v0.2.0 e AGENTS.md v0.2.0 (propostas); planejamento central histórico não recuperado |
 
 ## 1. Objetivo e limites
 
@@ -14,8 +14,9 @@ Transformar um briefing em pré-produção educacional cinematográfica rastreá
 
 ## 2. Princípios operacionais
 
-- Monólito modular Python/FastAPI, SQLite, SQLAlchemy, Pydantic, um worker persistido e interface HTML/CSS/JS.
-- O `orchestrator` é serviço determinístico, não um agente LLM. O SDK de agentes é acessado por adaptador. Não há chamadas diretas ou conversas autônomas entre agentes, microsserviços, Redis ou broker externo no MVP.
+- Arquitetura candidata: monólito modular com Python/FastAPI, SQLite, SQLAlchemy, Pydantic, um worker persistido e interface HTML/CSS/JS; depende de ratificação A01/ADR-001 a 003.
+- O `orchestrator` é proposto como serviço determinístico, não agente LLM. SDK e provedores são candidatos e só poderão ser conectados após A03; não há chamadas diretas ou conversas autônomas entre agentes, microsserviços, Redis ou broker externo no MVP.
+- A diretriz aprovada exige contratos, persistência e mocks antes de integrações pagas; detalhes de stack e execução permanecem pendentes de ratificação.
 - Cada run fixa briefing, versão do perfil editorial, instruções, schemas, configuração de modelos e orçamento. Mudanças de briefing valem para novos runs.
 - Resultados são artefatos imutáveis, identificados por versão e dependências. A aprovação humana referencia uma versão exata.
 - Separar sucesso técnico, parecer editorial e aprovação humana. Nenhum deles implica automaticamente os demais.
@@ -59,7 +60,7 @@ As setas representam dependências coordenadas pelo orquestrador. Falhas técnic
 
 | Etapa / responsável | Entradas obrigatórias | Saída | Condição para avançar |
 |---|---|---|---|
-| 0. Usuário + orchestrator | tema, título, formato, duração, perfil editorial, orçamento configurado | snapshot do briefing, run e tarefa inicial | campos válidos e limite disponível |
+| 0. Usuário + orchestrator | tema, título, pilar editorial, formato, duração, perfil editorial, orçamento configurado | snapshot do briefing, run e tarefa inicial | campos válidos e limite disponível |
 | 1. researcher | briefing, perfil, referências fornecidas | Research | fatos centrais sustentados por fontes efetivamente acessadas; IDs válidos |
 | 2. scriptwriter | Research válido, briefing e duração; Script/Review anteriores se revisão | Script | schema, segmentos, claim_ids e estimativa de duração válidos |
 | 3. reviewer | Script e Research exatos, perfil e briefing | Review | verdict=pass, sem falhas critical/major; se revise, retornar à etapa adequada |
@@ -203,7 +204,7 @@ Transições fora da tabela/diagrama são rejeitadas (HTTP 409). `completed` e `
 
 ## 7. Aprovação humana e versionamento
 
-H1 aprova o roteiro exato após parecer pass. H2 aprova o storyboard exato e a cadeia de dependências. A interface mostra conteúdo, fontes, alertas, versão, estimativa de duração e custos. Decisão registra actor_id, artifact_id, versão, motivo e horário; motivo obrigatório na rejeição. MVP: usuário local identificado; autenticação real antes de exposição remota.
+H1 aprova o roteiro exato após parecer pass. H2 aprova o storyboard exato e a cadeia de dependências. A interface mostra conteúdo, fontes, alertas, versão, estimativa de duração e custos. Decisão registra actor_id, artifact_id, versão, motivo e horário; motivo obrigatório na rejeição. O servidor deriva o actor_id de contexto confiável e nunca aceita identidade declarada livremente pelo cliente. Usuário local identificado não equivale a autenticação; validar Host/Origin, manter API em loopback e proteger operações mutáveis. Autenticação real e autorização por recurso são obrigatórias antes de exposição remota.
 
 - Rejeição leva a needs_manual_review; correção exige autorização explícita, com escopo e orçamento. Nova versão deve passar novamente pelas validações aplicáveis. Para rejeição H1, nova versão de Script e Review precede novo H1. Para H2, nova versão de Storyboard precede novo H2; se o roteiro mudar, repetir H1. Aprovação registra também a referência ao Review vigente e snapshot das dependências (proposta de contrato).
 - Research novo invalida, para uso corrente, Script, Review, Storyboard e aprovações dependentes; Script novo invalida Review, Storyboard e H1/H2; Storyboard novo invalida H2. Preservar registros históricos; não apagar decisões antigas.
@@ -212,7 +213,7 @@ H1 aprova o roteiro exato após parecer pass. H2 aprova o storyboard exato e a c
 
 ## 8. Histórico, persistência e API
 
-Usar as tabelas existentes: projects, editorial_profiles, runs, agent_tasks, artifacts, artifact_dependencies, approvals, users, usage_events, run_events. Não duplicar fontes de verdade. A arquitetura lista campos principais, mas não explicita armazenamento durável de reservas, tentativas individuais, identificador de posse, next_attempt_at, rodadas editoriais e configuração de preço. Proposta: complementar as tabelas existentes ou criar tabelas auxiliares mínimas por migração Alembic; definir esquema em ADR antes da implementação. Não considerar esses campos já existentes. O histórico de eventos não substitui a reserva atômica nem a restrição de unicidade. `runs` guarda estado corrente; `run_events` guarda histórico cronológico; `artifacts` guarda versões; `artifact_dependencies` permite verificar a cadeia e identificar resultados obsoletos. Índice por status de tarefas, unicidade de chave de idempotência e de (run_id, type, version).
+Usar as tabelas propostas: projects (incluindo `pillar` obrigatório), editorial_profiles, runs, agent_tasks, artifacts, artifact_dependencies, approvals, users, usage_events, run_events. Não duplicar fontes de verdade. Os nomes e campos ainda dependem de A04 e não devem ser tratados como schema implementado. A arquitetura lista campos principais, mas não explicita armazenamento durável de reservas, tentativas individuais, identificador de posse, next_attempt_at, rodadas editoriais e configuração de preço. Proposta: complementar as tabelas existentes ou criar tabelas auxiliares mínimas por migração Alembic; definir esquema em ADR antes da implementação. Não considerar esses campos já existentes. O histórico de eventos não substitui a reserva atômica nem a restrição de unicidade. `runs` guarda estado corrente; `run_events` guarda histórico cronológico; `artifacts` guarda versões; `artifact_dependencies` permite verificar a cadeia e identificar resultados obsoletos. Índice por status de tarefas, unicidade de chave de idempotência e de (run_id, type, version).
 
 Eventos propostos (nomes a ratificar): run_created, task_claimed, attempt_started, artifact_created, task_succeeded, task_failed, retry_scheduled, approval_requested, approval_recorded, artifact_superseded, budget_blocked, cancellation_requested, run_cancelled, export_ready, run_completed. Cada evento contém run_id, timestamp UTC, tipo, correlação com task/artifact quando aplicável, motivo e metadados não sensíveis. Sequência estável por run deve ser definida no schema; registrar ator humano ou serviço. Não registrar chaves ou prompts contendo segredos.
 
@@ -236,17 +237,17 @@ Interface consulta periodicamente; SSE/WebSocket apenas se métricas justificare
 
 | Falha | Tratamento | Destino se não resolvida |
 |---|---|---|
-| Timeout, 429 ou 5xx transitório | Até duas novas tentativas (três execuções totais), somente se resultado anterior conhecido ou risco de cobrança incerta reconciliado/autorizado; respeitar Retry-After e espera progressiva | failed |
+| Timeout, 429 ou 5xx transitório | Política proposta (A02): até duas novas tentativas (três execuções totais), somente se resultado anterior conhecido ou risco de cobrança incerta reconciliado/autorizado; respeitar Retry-After e espera progressiva | failed |
 | JSON/schema inválido | Reparar dentro do mesmo limite técnico; nunca entregar saída inválida | failed |
 | Credencial ausente, erro 401/403 ou configuração incompatível | Não repetir automaticamente; corrigir configuração sem expor segredo | failed |
 | Fonte central inacessível/insuficiente | Buscar alternativa autorizada dentro dos limites ou solicitar referência humana | needs_manual_review |
-| Review=revise | Até duas rodadas automáticas de correção do roteiro, cada qual seguida de nova revisão; pesquisa adicional quando autorizada | needs_manual_review |
+| Review=revise | Política proposta (A02): até duas rodadas automáticas de correção do roteiro, cada qual seguida de nova revisão; pesquisa adicional quando autorizada | needs_manual_review |
 | Orçamento insuficiente | Não iniciar nova chamada; registrar custo e reserva | needs_manual_review |
 | Rejeição humana | Preservar versão, motivo e histórico; aguardar correção autorizada | needs_manual_review |
 | Reinício do worker | Recuperar lease expirado, reconciliar resultado/custo antes de repetir | failed ou needs_manual_review se resultado incerto |
 | Cancelamento | Impedir novas chamadas; descartar avanço de resultado tardio, registrar eventual consumo | cancelled |
 
-Limite técnico por tarefa lógica não reinicia em recuperação de lease; uma nova rodada editorial cria nova tarefa. Contador de rodadas é cumulativo no run, inclusive retorno à pesquisa que desencadeia reescrita; autorização manual permite correção específica, não reabre loops ilimitados. Proposta inicial de backoff: 2 e 4 segundos com jitter, respeitando Retry-After e teto configurado. Persistir next_attempt_at (campo proposto) para não bloquear o worker; se espera exceder limite operacional, encaminhar para intervenção. Não há retry infinito.
+Os limites desta seção são propostas pendentes de A02, não políticas operacionais aprovadas. Se ratificados, o limite técnico por tarefa lógica não reinicia em recuperação de lease; uma nova rodada editorial cria nova tarefa. Contador de rodadas é cumulativo no run, inclusive retorno à pesquisa que desencadeia reescrita; autorização manual permite correção específica, não reabre loops ilimitados. Proposta inicial de backoff: 2 e 4 segundos com jitter, respeitando Retry-After e teto configurado. Persistir next_attempt_at (campo proposto) para não bloquear o worker; se espera exceder limite operacional, encaminhar para intervenção. Não há retry infinito.
 
 ### 9.1 Idempotência e consistência
 
@@ -254,7 +255,7 @@ Reivindicar tarefa atomicamente, com lease e identificador de posse (campo propo
 
 ## 10. Controle de custos
 
-Limites configuráveis por run, mês, tarefa, tokens, tempo e concorrência. O orçamento real deverá ser aprovado antes de chamadas pagas; não fixar valores fictícios. Calcular custo por provedor/modelo e tabela de preços versionada (tokens, créditos, geração ou render). Usar unidade monetária menor inteira e conversão/arredondamento conservadores quando necessário; não misturar moedas sem taxa registrada.
+Controles propostos, pendentes de A03/A04: limites configuráveis por run, mês, tarefa, tokens, tempo e concorrência. O orçamento real deverá ser aprovado antes de chamadas pagas; não fixar valores fictícios. Nenhuma chamada paga é autorizada por este documento. Calcular custo por provedor/modelo e tabela de preços versionada (tokens, créditos, geração ou render). Usar unidade monetária menor inteira e conversão/arredondamento conservadores quando necessário; não misturar moedas sem taxa registrada.
 
 Antes da chamada: verificar consumo confirmado + reservas ativas + custo incerto não reconciliado + reserva máxima da nova chamada <= limite do run e limite mensal. Reserva atômica evita concorrência. Depois: registrar uso efetivo ou estimativa identificada, liberar diferença da reserva, manter valor incerto se não houver confirmação. Se custo exceder previsão, bloquear novas chamadas e alertar. Limite é controle preventivo, não garantia de faturamento do provedor. Usar mocks em desenvolvimento, cache/reutilização de artefatos compatíveis (mesmo briefing, versões e dependências), modelos econômicos após avaliação; nunca economizar inventando referências.
 
@@ -376,12 +377,12 @@ Executar testes unitários (schemas, estados, custos), integração (API, SQLite
 
 ## 15. Ordem de implementação e aprendizado
 
-1. Schemas, banco, projetos e rotas básicas: Python, JSON, SQL, HTTP e Git.
-2. Máquina de estados, worker e mocks: funções, transações, filas persistidas e testes.
-3. Researcher e scriptwriter: adaptadores, APIs, validação e referências.
-4. Reviewer, limites e H1: condicionais, loops limitados, segurança e rastreabilidade.
-5. Storyboard, H2 e exportação: dependências, arquivos, idempotência e interface.
-6. Validar MVP com produção real antes de integrar voz, assets, edição e métricas.
+1. Definir contratos e schemas versionados (Briefing, Research, Script, Review, Storyboard, Approval e envelope de tarefa), incluindo campos obrigatórios, enums e testes de validação.
+2. Definir persistência, migrações, repositórios, versionamento imutável, dependências de artefatos e registro de aprovações/eventos.
+3. Implementar orquestração determinística, worker local e fluxo ponta a ponta com mocks dos três agentes e do serviço de storyboard.
+4. Implementar limites, segurança, idempotência, recuperação e testes de falhas; validar H1/H2 e invalidação de dependências.
+5. Somente após orçamento e provedor aprovados (A03), conectar adaptadores reais e substituir mocks gradualmente, começando pelo pesquisador; registrar custos, erros e evidências.
+6. Medir produção manual versus assistida antes de adicionar agentes de audiovisual.
 
 Cada incremento deve ter teste e demonstração funcional; não iniciar motor audiovisual antes de validar a fundação.
 
@@ -400,6 +401,6 @@ Aprovadas: somente diretrizes explicitamente fornecidas pelo responsável (modul
 | D07 | Modelos, SDK, pesquisa, preços, licenças, velocidade e rubrica de 80% | Pendente de validação |
 | D08 | Schemas, transações, lease, idempotência, recuperação e exportação consistente | Dependente de implementação |
 | D09 | Execução audiovisual separada, gates futuros, publicação manual e SaaS | Proposta para fases futuras |
-| D10 | Compatibilidade integral com PROJECT.md e planejamento central | Pendente de validação documental |
+| D10 | Reconciliação histórica integral com o planejamento central anterior | Pendente: documento histórico não recuperado; DP-17 estabelece MASTER_PLAN v0.1 como referência estratégica substituta sem alegar equivalência |
 
-As mudanças da v0.2.0 são propostas, não alterações aprovadas na arquitetura. Ratificar ADRs e alinhar ARCHITECTURE.md e AGENTS.md (especialmente campos de persistência, regras de duração, diagramas e ordem de implementação). Não há evidência de APIs executadas, agentes implementados, testes automatizados realizados ou renderização dos diagramas Mermaid. A revisão dos diagramas foi textual e semântica. Consultar relatório de auditoria para rastreabilidade.
+A revisão v0.2.1 permanece proposta e não aprova ADRs, stack, política de retry, orçamento ou contratos. ARCHITECTURE.md v0.2.0 e AGENTS.md v0.2.0 foram alinhados à DP-17 e à sequência de contratos, persistência, mocks, controles e integrações autorizadas. Não há evidência de APIs executadas, agentes implementados, testes automatizados realizados ou renderização dos diagramas Mermaid. A revisão dos diagramas foi textual e semântica. WORKFLOW v0.1.0 permanece preservado como referência histórica na Biblioteca; a versão v0.2.1 é a candidata consolidada no repositório, aguardando ratificação humana.
