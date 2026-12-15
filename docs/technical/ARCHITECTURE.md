@@ -301,9 +301,9 @@ O MVP estará pronto quando o fluxo completo puder ser reproduzido, retomado ap�
 | 2 | Orquestração com worker e agentes simulados | funções, classes, estados, filas, persistência e idempotência |
 | 3 | Controles, segurança e testes de recuperação | pytest, transações, segurança local e resiliência |
 | 4 | Integrações reais autorizadas | APIs, adaptadores e observabilidade, somente após A03 e controles aprovados |
-| 4 | Voz, assets e legendas | áudio, metadados, sincronização |
-| 5 | Composição e renderização | FFmpeg, processamento, jobs |
-| 6 | Gestão e possível SaaS | autenticação, PostgreSQL, isolamento, observabilidade e faturamento |
+| 5 | Voz, assets e legendas | áudio, metadados, sincronização |
+| 6 | Composição e renderização | FFmpeg, processamento, jobs |
+| 7 | Gestão e possível SaaS | autenticação, PostgreSQL, isolamento, observabilidade e faturamento |
 
 Não migrar para microsserviços somente por previsão de crescimento. Separar renderização ou outros módulos quando métricas de carga, disponibilidade e manutenção justificarem.
 
