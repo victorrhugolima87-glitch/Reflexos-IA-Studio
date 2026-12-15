@@ -6,7 +6,7 @@ Versão: 0.1.0 | Status: proposta para aprovação | Data: 30/11/2026
 
 Transformar a especificação do Reflexos AI Studio em entregas incrementais: primeiro pré-produção editorial assistida, depois automação audiovisual e, se validada a demanda, SaaS. O Reflexos do Sucesso é o laboratório de aplicação; o desenvolvimento é também formação profissional Full Stack. Não confundir documentação, código escrito, software testado e produto validado.
 
-Referências consultadas: MASTER_PLAN.md v0.1 (adotado como referência estratégica principal pela DP-17 em 15/12/2026), PROJECT.md v0.2.1, ARCHITECTURE.md v0.1.0, AGENTS.md v0.1.0, WORKFLOW.md v0.2.0 (revisão proposta, não aprovada), EDITORIAL_SKILL.md v1.0.0, relatórios de auditoria e ROADMAP.md. O planejamento central histórico não foi recuperado; a ausência está registrada, sem alegação de reconstrução. No repositório, a revisão v0.2.0 está no caminho WORKFLOW.md; versões anteriores e cópias de trabalho também existem na Biblioteca e precisam de reconciliação de inventário. Nenhum teste do produto foi executado neste trabalho.
+Referências consultadas: MASTER_PLAN.md v0.1 (adotado como referência estratégica principal pela DP-17 em 15/12/2026), PROJECT.md v0.2.1, ARCHITECTURE.md v0.1.0, AGENTS.md v0.1.0, WORKFLOW.md v0.2.1 (revisão candidata, não aprovada), EDITORIAL_SKILL.md v1.0.0, relatórios de auditoria e ROADMAP.md. O planejamento central histórico não foi recuperado; a ausência está registrada, sem alegação de reconstrução. No repositório, a revisão v0.2.0 está no caminho WORKFLOW.md; versões anteriores e cópias de trabalho também existem na Biblioteca e precisam de reconciliação de inventário. Nenhum teste do produto foi executado neste trabalho.
 
 ## 2. Estratégia e limites
 
