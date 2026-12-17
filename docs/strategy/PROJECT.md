@@ -1,6 +1,6 @@
 # Reflexos AI Studio — Documento fundador
 
-**Versão:** 0.2.0 | **Data:** 30/11/2026 | **Status:** consolidação documental para aprovação do responsável
+**Versão:** 0.2.1 | **Data:** 15/12/2026 | **Status:** DP-17 aprovada; hierarquia estratégica definida; baseline técnica integrada ainda pendente
 
 **Base:** PROJECT.md v0.1.0 (27/11/2026), diretrizes permanentes do projeto e contexto disponível das conversas de planejamento. Esta revisão não constitui aprovação automática das propostas nem comprovação de implementação. Consulte as seções 17–20 para a classificação de decisões e rastreabilidade.
 
@@ -173,15 +173,15 @@ As propostas abaixo permanecem abertas até confirmação explícita. Os requisi
 | DP-14 | Cronograma, horas, marcos e metas complementares | ROADMAP.md; aprovar capacidade e dependências |
 | DP-15 | Ordem detalhada das fases futuras, incluindo voz, mídia, renderização, métricas e SaaS | Seções 9 e 10; condicionar a resultados de cada fase |
 | DP-16 | Segmentos externos, assinaturas, créditos, planos de equipe, preços e condições de comercialização | Seção 12; validar demanda, custos e disposição a pagar |
-| DP-17 | Hierarquia e conciliação formal entre MASTER_PLAN.md e documentos técnicos | Seção 19; conferir versões integrais |
+| DP-17 | Hierarquia e conciliação formal entre MASTER_PLAN.md e documentos técnicos | **Aprovada em 15/12/2026:** MASTER_PLAN.md v0.1 adotado como referência estratégica principal; planejamento central histórico não recuperado; lacuna registrada em DECISION_LOG.md |
 
 ## 19. Integração documental e rastreabilidade
 
-A organização abaixo complementa, sem substituir, a governança da seção 14. As atribuições de MASTER_PLAN.md e WORKFLOW.md refletem o planejamento conhecido; a hierarquia formal permanece sujeita à DP-17.
+A organização abaixo complementa, sem substituir, a governança da seção 14. A hierarquia formal foi definida pela DP-17, aprovada em 15/12/2026: MASTER_PLAN.md v0.1 é a referência estratégica principal. Essa hierarquia não aprova automaticamente propostas técnicas nem substitui a autoridade dos documentos especializados em seus domínios.
 
 | Documento | Responsabilidade | Relação com PROJECT.md |
 |---|---|---|
-| MASTER_PLAN.md | Referência estratégica geral do produto | Alinhar missão, visão, objetivos e prioridades; reconciliar divergências |
+| MASTER_PLAN.md | Referência estratégica principal: missão, visão, objetivos, prioridades e direção do produto | Orienta os demais documentos; não substitui requisitos, contratos, ADRs ou regras operacionais |
 | PROJECT.md | Definição do produto, escopo, requisitos, critérios de sucesso e decisões | Base de rastreabilidade de requisitos |
 | ARCHITECTURE.md | Arquitetura, módulos, contratos, dados, infraestrutura e decisões técnicas | Implementar RF e RNF sem expandir escopo implicitamente |
 | AGENTS.md | Agentes, responsabilidades, entradas, saídas, permissões e revisão | Relacionar cada responsabilidade aos RF correspondentes |
@@ -221,8 +221,8 @@ Proposta de procedimento: registrar alteração, motivação, impacto sobre requ
 
 ## 20. Estado real e ressalvas da consolidação
 
-- **Documentação disponível diretamente:** PROJECT.md v0.1.0, preservado nesta revisão.
-- **Contexto complementar:** diretrizes permanentes do projeto, skill editorial e resumos disponíveis de conversas sobre o planejamento, auditoria e roadmap.
-- **Documentação não conferida integralmente:** planejamento central, MASTER_PLAN.md, ARCHITECTURE.md, AGENTS.md, WORKFLOW.md, EDITORIAL_SKILL.md, ROADMAP.md e demais documentos técnicos mencionados. A busca não localizou cópias integrais relevantes. Não se afirma que tais documentos não existam.
+- **Documentação disponível no repositório:** MASTER_PLAN.md v0.1 (adotado por DP-17), PROJECT.md v0.2.1 (esta revisão), ARCHITECTURE.md v0.1.0, AGENTS.md v0.1.0, WORKFLOW.md v0.2.1 (revisão candidata, não aprovada), EDITORIAL_SKILL.md v1.0.0, ROADMAP.md v0.1.0 e relatórios de auditoria.
+- **Lacuna histórica:** o planejamento central anterior não foi recuperado. A decisão DP-17 registra a adoção do MASTER_PLAN.md v0.1 como referência estratégica substituta, sem alegar reprodução ou equivalência com o documento ausente.
+- **Conciliação pendente:** os documentos existentes foram inventariados e confrontados na auditoria geral. Permanecem correções cruzadas e decisões técnicas pendentes, especialmente contratos, persistência, workflow, segurança, custos, piloto e métricas.
 - **Implementação:** não foi inspecionado repositório de código nem executado teste de software. Todos os requisitos e critérios deste documento descrevem o produto pretendido, não funcionalidades comprovadamente entregues.
-- **Próximo marco de governança:** confirmar decisões pendentes, confrontar versões integrais dos documentos relacionados e registrar a aprovação explícita da baseline antes de tratá-la como definitiva. A versão 0.2.0 é uma revisão documental, não uma nova versão do software.
+- **Próximo marco de governança:** sincronizar ARCHITECTURE.md, AGENTS.md, WORKFLOW.md, EDITORIAL_SKILL.md e ROADMAP.md com a hierarquia aprovada; resolver inconsistências críticas e ratificar ADRs/contratos antes de aprovar a baseline técnica. A versão 0.2.1 é uma revisão documental, não uma nova versão do software.

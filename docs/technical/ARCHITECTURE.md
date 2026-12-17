@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Documento | ARCHITECTURE.md |
-| Versão | 0.1.0 |
-| Data | 27/11/2026 |
-| Status | Proposta para aprovação |
-| Referência | PROJECT.md e planejamento central |
+| Versão | 0.2.0 |
+| Data | 15/12/2026 |
+| Status | Proposta técnica para ratificação; diretrizes estratégicas regidas por DP-17 |
+| Referência | MASTER_PLAN.md v0.1 (DP-17), PROJECT.md v0.2.1; planejamento central histórico não recuperado |
 
 ## 1. Objetivo
 
@@ -16,7 +16,8 @@ O MVP recebe um tema e entrega pesquisa fundamentada, roteiro revisado e storybo
 
 ## 2. Princípios e decisões arquiteturais
 
-- Monólito modular: uma aplicação de backend, com módulos de responsabilidades distintas e contratos explícitos.
+- Arquitetura candidata: monólito modular, com módulos de responsabilidades distintas e contratos explícitos; depende de ratificação técnica (A01/ADR-001).
+- Stack, banco, worker e provedores descritos neste documento são candidatos, não escolhas tecnológicas aprovadas por DP-17.
 - Separar domínio, serviços de aplicação, infraestrutura e interface HTTP.
 - Agentes especializados, coordenados por um orquestrador determinístico; não permitir conversas ilimitadas entre agentes.
 - Persistência de resultados intermediários, versionamento e rastreabilidade.
@@ -120,6 +121,7 @@ Agentes futuros: diretor visual, narrador, editor, designer e analista. Cada um 
   "artifact_type": "script",
   "payload": {
     "title": "Exemplo de roteiro",
+    "language": "pt-BR",
     "estimated_duration_seconds": 63,
     "segments": [
       {"id": "s1", "role": "hook", "text": "Texto do gancho", "claim_ids": []}
@@ -160,7 +162,7 @@ flowchart TD
 
 Comunicação interna por chamadas de serviços Python e artefatos persistidos, não por endpoints HTTP entre agentes. A API recebe solicitações, o worker executa etapas, e a interface consulta o progresso. Cada execução fixa a versão do briefing, perfil editorial e configuração de modelo.
 
-Estados do run: queued, running, awaiting_approval, needs_manual_review, completed, failed, cancelled. A etapa atual é armazenada separadamente. Transições são verificadas no serviço de aplicação. Um erro transitório permite até duas novas tentativas como padrão proposto; revisão editorial permite até duas rodadas automáticas de correção. Cancelamento impede novas etapas; chamadas externas já iniciadas podem consumir recursos.
+Estados do run: queued, running, awaiting_approval, needs_manual_review, completed, failed, cancelled. A etapa atual é armazenada separadamente. Transições são verificadas no serviço de aplicação. Política candidata (A02, ainda não ratificada): até duas novas tentativas para erros transitórios e até duas rodadas automáticas de correção editorial. Não tratar esses limites como regra operacional até aprovação e implementação testada. Cancelamento impede novas etapas; chamadas externas já iniciadas podem consumir recursos.
 
 O worker reivindica tarefas atomicamente, mantém lease com expiração e registra cada tentativa. Em reinício, tarefas expiradas são recuperadas. Chaves de idempotência e restrições únicas reduzem duplicação de artefatos; uma chamada externa interrompida pode gerar cobrança duplicada e deve ser registrada como risco.
 
@@ -170,7 +172,7 @@ SQLite no MVP, com foreign_keys habilitadas, WAL quando adequado, transações c
 
 | Tabela | Campos principais |
 |---|---|
-| projects | id PK, title, topic, format, target_duration, editorial_profile_id FK, created_at, updated_at |
+| projects | id PK, title, topic, pillar, format, target_duration, editorial_profile_id FK, created_at, updated_at |
 | editorial_profiles | id PK, name, version, rules_json, created_at |
 | runs | id PK, project_id FK, status, current_step, config_json, budget_limit, created_at, updated_at |
 | agent_tasks | id PK, run_id FK, agent, status, attempt, idempotency_key UNIQUE, lease_until, input_json, error_code |
@@ -183,7 +185,7 @@ SQLite no MVP, com foreign_keys habilitadas, WAL quando adequado, transações c
 
 Relações: projeto 1:N execuções; execução 1:N tarefas e artefatos; artefato N:N dependências e 1:N decisões. Restringir versão por (run_id, type, version), indexar status das tarefas e FKs usadas em consultas. IDs UUID, datas UTC, valores monetários em unidades menores inteiras e moeda explícita. Custos desconhecidos permanecem nulos, nunca zero por conveniência.
 
-Artefatos são imutáveis: alterações geram versões novas. Aprovações referenciam a versão exata. O MVP usa um usuário local identificado; autenticação real e isolamento por organização são obrigatórios antes de acesso remoto multiusuário.
+Artefatos são imutáveis: alterações geram versões novas. Aprovações referenciam a versão exata. O MVP poderá operar em ambiente local de usuário único, mas um identificador local não constitui autenticação. O servidor deve derivar a identidade/ator de contexto confiável, nunca confiar em `actor_id` enviado pelo cliente. Validar Host/Origin, manter bind em loopback, restringir CORS e proteger operações mutáveis contra requisições de origem indevida. Autenticação e isolamento por organização são obrigatórios antes de acesso remoto multiusuário.
 
 ## 9. API REST
 
@@ -211,6 +213,7 @@ Exemplo de criação de projeto:
 {
   "title": "Dissonância cognitiva",
   "topic": "Dissonância cognitiva aplicada ao cotidiano",
+  "pillar": "psicologia/comportamento humano",
   "format": "short_vertical",
   "target_duration_seconds": 63,
   "editorial_profile_id": "perfil_reflexos_v1"
@@ -232,7 +235,8 @@ Não usar Pinterest como fonte automática de mídia licenciada. Registrar orige
 ## 11. Segurança, custo e qualidade
 
 - Segredos em variáveis de ambiente; `.env` fora do Git e `.env.example` sem chaves reais.
-- Backend local em 127.0.0.1, CORS restrito; frontend e API preferencialmente na mesma origem.
+- Backend local vinculado exclusivamente a 127.0.0.1, CORS restrito e frontend/API preferencialmente na mesma origem; validar Host e Origin para reduzir riscos de DNS rebinding e requisições cross-origin.
+- Identidade local não equivale a autenticação: não confiar em `actor_id` recebido do cliente; derivar o ator no servidor. Proteger endpoints mutáveis e não expor a API à rede local.
 - Validar entradas, limitar tamanhos, bloquear caminhos de arquivos arbitrários e não executar código produzido por agentes.
 - Tratar material de pesquisa como dados não confiáveis; impedir que instruções de páginas alterem ferramentas, permissões ou objetivos dos agentes.
 - Restringir URLs e acesso de rede, prevenir SSRF e proteger logs de segredos e dados pessoais.
@@ -292,13 +296,14 @@ O MVP estará pronto quando o fluxo completo puder ser reproduzido, retomado ap�
 
 | Fase | Entrega | Fundamentos aprendidos |
 |---|---|---|
-| 0 | Repositório e API local | Git, Python, HTTP, JSON |
-| 1 | Projetos e interface | DOM, Fetch, REST, SQL, CRUD |
-| 2 | Pesquisa e roteiro | funções, classes, schemas, APIs, testes |
-| 3 | Orquestração, revisão e storyboard | máquinas de estado, filas, persistência, idempotência |
-| 4 | Voz, assets e legendas | áudio, metadados, sincronização |
-| 5 | Composição e renderização | FFmpeg, processamento, jobs |
-| 6 | Gestão e possível SaaS | autenticação, PostgreSQL, isolamento, observabilidade e faturamento |
+| 0 | Contratos, schemas e validação | Python, tipos, Pydantic, JSON e testes |
+| 1 | Persistência e API mínima | SQL, SQLite candidato, migrações, HTTP e CRUD |
+| 2 | Orquestração com worker e agentes simulados | funções, classes, estados, filas, persistência e idempotência |
+| 3 | Controles, segurança e testes de recuperação | pytest, transações, segurança local e resiliência |
+| 4 | Integrações reais autorizadas | APIs, adaptadores e observabilidade, somente após A03 e controles aprovados |
+| 5 | Voz, assets e legendas | áudio, metadados, sincronização |
+| 6 | Composição e renderização | FFmpeg, processamento, jobs |
+| 7 | Gestão e possível SaaS | autenticação, PostgreSQL, isolamento, observabilidade e faturamento |
 
 Não migrar para microsserviços somente por previsão de crescimento. Separar renderização ou outros módulos quando métricas de carga, disponibilidade e manutenção justificarem.
 
@@ -311,4 +316,4 @@ Não migrar para microsserviços somente por previsão de crescimento. Separar r
 - ADR-005: escolha do modelo de IA, pesquisa e orçamento (pendente de teste).
 - ADR-006: estratégia de implantação e autenticação remota (pendente, fora do MVP).
 
-Antes do desenvolvimento, validar compatibilidade das bibliotecas, custo real das APIs, licenças e disponibilidade do ambiente. A arquitetura não constitui implementação testada nem garante monetização. O conteúdo foi alinhado às decisões recuperadas das conversas sobre o PROJECT.md; a íntegra do arquivo original não estava acessível para conferência linha a linha.
+Antes do desenvolvimento, validar compatibilidade das bibliotecas, custo real das APIs, licenças e disponibilidade do ambiente. A arquitetura não constitui implementação testada nem garante monetização. MASTER_PLAN.md v0.1 é a referência estratégica principal conforme DP-17; PROJECT.md v0.2.1 define o escopo e requisitos atualmente disponíveis. O planejamento central histórico anterior não foi recuperado, e sua ausência não deve ser interpretada como reconstrução ou equivalência.

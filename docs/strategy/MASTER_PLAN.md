@@ -2,9 +2,9 @@
 
 | Campo | Registro |
 |---|---|
-| Versão | v0.1 — Rascunho estratégico |
+| Versão | v0.1 — referência estratégica principal adotada (DP-17) |
 | Data | 30/11/2026 |
-| Status | Proposta para aprovação, condicionada à auditoria documental geral |
+| Status | Adotado como referência estratégica principal em 15/12/2026 (DP-17); propostas técnicas e decisões internas permanecem sujeitas a ratificação |
 | Responsável pela aprovação | Diretor humano do projeto |
 | Abrangência | Estratégia, produto, formação profissional, identidade, governança e evolução comercial |
 
@@ -91,7 +91,7 @@ Diagrama estratégico, não máquina de estados nem autorização de retorno aut
 
 ### 4.3 Gates e princípios operacionais
 
-Fluxo candidato de referência: briefing → Research → Script → Review pass → H1 humano → Storyboard → H2 humano → pacote validado. Aprovações vinculadas às versões exatas e dependências vigentes; nova versão invalida derivados quando aplicável. Correção editorial e falha técnica são distintas; tentativas limitadas, sem loops infinitos. A revisão WORKFLOW_REVISADO v0.2.0 propõe duas novas tentativas técnicas, duas rodadas editoriais cumulativas, reconciliação de cobrança incerta e retomada autorizada; valores e contratos ainda dependem de ratificação. O arquivo original não é substituído por este plano.
+Fluxo candidato de referência: briefing → Research → Script → Review pass → H1 humano → Storyboard → H2 humano → pacote validado. Aprovações vinculadas às versões exatas e dependências vigentes; nova versão invalida derivados quando aplicável. Correção editorial e falha técnica são distintas; tentativas limitadas, sem loops infinitos. A revisão WORKFLOW_REVISADO v0.2.0 foi consolidada no repositório como `docs/technical/WORKFLOW.md` v0.2.1, ainda candidata e não aprovada como baseline operacional. Ela propõe duas novas tentativas técnicas, duas rodadas editoriais cumulativas, reconciliação de cobrança incerta e retomada autorizada; valores e contratos ainda dependem de ratificação. O original v0.1.0 foi preservado em `docs/audits/WORKFLOW_v0.1.0_ARCHIVE.md`.
 
 Antes de chamada paga, autorizar orçamento por execução e mês, limitar tokens/tempo/concorrência e reservar custo máximo plausível. Contabilizar gastos confirmados, reservas e incertezas sem dupla contagem; impedir novas chamadas que excedam limite. Cancelamento não garante reversão de cobrança externa. Repetir exportação não deve disparar IA. Segurança por privilégio mínimo, segredos fora do Git, fontes externas tratadas como dados, controle de acesso, backup e restauração. Detalhes pertencem a ARCHITECTURE e WORKFLOW.
 
@@ -174,7 +174,7 @@ Piloto candidato do ROADMAP: oito briefings, dois por pilar. Comparar manual/ass
 
 ## 9. Governança documental
 
-O MASTER_PLAN orienta estratégia e prioridades; não substitui contratos, schemas, código, políticas operacionais ou identidade específica. Após aprovação, será a referência estratégica principal; nesta v0.1 não revoga decisões nem resolve contradições por decreto.
+O MASTER_PLAN orienta estratégia e prioridades; não substitui contratos, schemas, código, políticas operacionais ou identidade específica. A versão v0.1 foi adotada como referência estratégica principal em 15/12/2026, conforme DP-17. Essa adoção define a hierarquia documental, mas não ratifica automaticamente propostas técnicas, ADRs, metas, cronograma, contratos ou decisões futuras. Conflitos nos domínios especializados devem ser registrados e resolvidos formalmente, sem alterar silenciosamente o escopo estratégico.
 
 | Documento | Fonte de verdade por domínio | Quando atualizar |
 |---|---|---|
@@ -186,7 +186,7 @@ O MASTER_PLAN orienta estratégia e prioridades; não substitui contratos, schem
 | EDITORIAL_SKILL.md | Perfil editorial, visual, narrativo e direitos | Mudança editorial aprovada |
 | ROADMAP.md | Ordem, backlog, gates de entrega, estudo e prazos | Replanejamento conforme evidências |
 
-WORKFLOW_REVISADO.md é revisão candidata de WORKFLOW, não fonte operacional canônica automaticamente. RELATORIO_AUDITORIA_WORKFLOW.md registra achados e aprovações; preservá-lo como histórico. EDITORIAL_GUIDELINES.md foi nome planejado anterior; propor referência única EDITORIAL_SKILL.md após ratificação. Evitar copiar prompts, schemas e diagramas completos entre documentos; apontar para a seção responsável.
+WORKFLOW.md v0.2.1 é a revisão candidata consolidada a partir de WORKFLOW_REVISADO.md v0.2.0; não é fonte operacional canônica até ratificação humana. WORKFLOW v0.1.0 foi preservado em `docs/audits/WORKFLOW_v0.1.0_ARCHIVE.md`. RELATORIO_AUDITORIA_WORKFLOW.md registra achados e propostas; preservá-lo como histórico. EDITORIAL_GUIDELINES.md foi nome planejado anterior; propor referência única EDITORIAL_SKILL.md após ratificação. Evitar copiar prompts, schemas e diagramas completos entre documentos; apontar para a seção responsável.
 
 Processo proposto: registrar issue com motivo, origem, documentos afetados, risco, proposta, responsável e critérios; confrontar versões vigentes; resolver conflito com responsável humano e revisão técnica; registrar ADR para decisão arquitetural; atualizar documentos afetados na mesma revisão de Git; preservar anteriores no histórico; executar verificações aplicáveis e registrar evidência. Sem aprovação, alteração continua proposta. Em conflito não resolvido, bloquear baseline e etapa afetada; não escolher documento só por data ou número de versão. Segurança e direitos não podem ser contornados por meta de prazo.
 
@@ -223,7 +223,7 @@ Classificações: A = aprovada explicitamente como diretriz pelo usuário; P = p
 | MP03 | Canal como laboratório, formação Full Stack e potencial SaaS condicionado | A | Solicitação §§2,7 |
 | MP04 | Quatro pilares, narrativa natural, rigor, originalidade e direitos | A | Solicitação §5 e diretrizes editoriais explícitas |
 | MP05 | Aprovação humana crítica, custos, segurança e qualidade | A | Solicitação §4; gates específicos P/H |
-| MP06 | MASTER_PLAN como referência estratégica, v0.1 condicionado a auditoria | A | Solicitação §§9,12; aprovação do conteúdo ainda H |
+| MP06 | MASTER_PLAN v0.1 como referência estratégica principal | A | DP-17 aprovada em 15/12/2026; propostas técnicas e metas internas continuam sujeitas a ratificação |
 | MP07 | Monólito modular, SQLite, worker, contratos JSON, stack candidata | P/H/T | ADR-001–003; A01/A04 |
 | MP08 | Três agentes, orquestrador determinístico, storyboard serviço e fronteira MVP | P/H | ARCH §6; AGENTS §2; A01 |
 | MP09 | H1/H2, invalidação, manifesto e estado completed | P/H/I | ADR-004, A01/A04; WF revisado |
@@ -249,10 +249,10 @@ Classificações: A = aprovada explicitamente como diretriz pelo usuário; P = p
 | A04 | Contratos, dados, API, reservas e versionamento | Revisão técnica e schemas acordados |
 | A05 | Qualidade, duração, rubrica e corpus/piloto | Calibrar com amostras humanas |
 | A06 | Roadmap, ordem detalhada e evolução audiovisual | Ratificar fases e dependências |
-| MP-A07 (proposta) | Governança, nomes canônicos e adoção de WORKFLOW_REVISADO | Auditoria geral e atualização cruzada |
+| MP-A07 (proposta) | Ratificação do WORKFLOW.md v0.2.1 como workflow operacional canônico e definição de nomenclatura | Revisão cruzada, decisão humana e sincronização dos contratos |
 | MP-A08 (proposta) | Identidade visual final e biblioteca reutilizável | Masters, direitos e testes de mídia |
 | MP-A09 (proposta) | Oferta comercial e go/no-go SaaS | Evidência de mercado, custos, segurança e direitos |
-| MP-A10 (proposta) | Aprovação definitiva do MASTER_PLAN | Auditoria geral e registro explícito de aprovação |
+| MP-A10 | Adoção do MASTER_PLAN v0.1 como referência estratégica principal | Aprovada em 15/12/2026 por DP-17; não equivale à aprovação automática das propostas técnicas internas |
 
 ## 12. Fontes e relatório de inconsistências
 
@@ -265,13 +265,14 @@ Fontes locais identificadas e examinadas nesta revisão (ver também o relatóri
 | ARCHITECTURE.md | 0.1.0, proposta | Escopo, módulos, stack, dados, API, ADRs (§§1–15) |
 | AGENTS.md | 0.1.0, proposta | Catálogo, contratos, ferramentas e ordem (§§1–16) |
 | WORKFLOW.md | 0.1.0, proposta | Fluxo original, gates e estados (§§1–16) |
-| WORKFLOW_REVISADO.md | 0.2.0, revisão proposta | Guardas, falhas, custos, dependências e critérios (§§1–16) |
+| WORKFLOW.md | 0.2.1, revisão candidata não aprovada; derivada de WORKFLOW_REVISADO.md v0.2.0 | Guardas, falhas, custos, dependências e critérios (§§1–16) |
+| docs/audits/WORKFLOW_v0.1.0_ARCHIVE.md | 0.1.0, arquivo histórico preservado | Fluxo original, antes da revisão (§§1–16) |
 | RELATORIO_AUDITORIA_WORKFLOW.md | Sem versão própria declarada; audita 0.1.0 e propõe 0.2.0 | I01–I16 e A01–A06 |
 | EDITORIAL_SKILL.md | 1.0.0, proposta | Identidade, perfil, direitos, E01–E09 (§§1–16) |
 | ROADMAP.md | 0.1.0, proposta | F0–F10, R00–R14, indicadores, piloto (§§1–12) |
 | Solicitação atual e diretrizes permanentes do projeto | Sem versão de arquivo | Estratégia explicitamente requerida; conversa central disponível no contexto atual |
 
-Indisponíveis: PROJECT.md integral e arquivo/conversa anterior integral do planejamento estratégico central. Não localizados nos arquivos locais disponíveis; menções indiretas não substituem leitura. Não se pode afirmar compatibilidade integral nem inventar requisitos ausentes. Também não foram disponibilizados masters de identidade visual, código-fonte, logs, faturas, resultados de testes ou aprovações formais de ADR. A auditoria geral continua necessária. A busca de fontes anterior consta do relatório; esta revisão usa os arquivos locais e a conversa visível, não afirma acesso a toda fonte privada possível.
+Disponível: PROJECT.md v0.2.1 integral no repositório. Não recuperado: arquivo/conversa anterior integral do planejamento estratégico central. A DP-17 adota MASTER_PLAN v0.1 como referência estratégica substituta sem alegar reconstrução ou equivalência. Não se pode afirmar compatibilidade histórica integral nem inventar requisitos ausentes. Também não foram disponibilizados masters de identidade visual, código-fonte, logs, faturas, resultados de testes ou aprovações formais de ADR. A auditoria geral continua necessária. A busca de fontes anterior consta do relatório; esta revisão usa os arquivos locais e a conversa visível, não afirma acesso a toda fonte privada possível.
 
 ### 12.2 Inconsistências e lacunas
 
@@ -300,11 +301,11 @@ Achados adicionais de consolidação (novos IDs MP-I, não substituir registro a
 
 | ID | Natureza / evidência | Proposta de resolução |
 |---|---|---|
-| MP-I01 | Lacuna de fonte: PROJECT e planejamento anterior indisponíveis | Recuperar versões originais; bloquear aprovação definitiva; não presumir contradição |
+| MP-I01 | Lacuna de fonte: planejamento central histórico não recuperado; PROJECT.md v0.2.1 está disponível | DP-17 resolve a hierarquia ao adotar MASTER_PLAN v0.1 como referência estratégica; preservar a ausência histórica e não alegar equivalência ou reconstrução |
 | MP-I02 | Ambiguidade de nomenclatura: solicitação chama orquestrador de agente, AGENTS §2 define serviço | Preservar serviço determinístico; termo funcional apenas; não adicionar LLM |
 | MP-I03 | Catálogo estratégico solicitado lista nove papéis, AGENTS §2 inclui storyboard separado | Preservar serviço MVP; diretor visual é futuro; não fundir sem ADR |
 | MP-I04 | EDITORIAL_SKILL v1.0.0 ainda proposta; nome anterior EDITORIAL_GUIDELINES | Ratificar nome e status; versão numérica não equivale a aprovação |
-| MP-I05 | WORKFLOW original e revisado coexistem; ROADMAP usa revisão candidata | Manter original e revisão até aprovação; registrar baseline e sincronizar contratos |
+| MP-I05 | WORKFLOW v0.1.0 preservado como arquivo histórico; WORKFLOW.md v0.2.1 é candidato consolidado derivado da revisão v0.2.0 | Preservar arquivo histórico; ratificar v0.2.1 antes de declará-lo workflow operacional canônico e sincronizar contratos |
 | MP-I06 | Biblioteca audiovisual pedida como diretriz mas sem especificação detalhada nas fontes | Planejar módulo futuro e critérios de proveniência; não ampliar MVP |
 | MP-I07 | Indicadores ROADMAP focados em pré-produção; solicitação inclui vídeo final e comercial | Separar métricas por fase e denominadores; valores adicionais são propostas |
 | MP-I08 | Cronograma do ROADMAP pressupõe F0 resolvida, porém fontes ausentes | Não iniciar contagem como compromisso; reestimar depois da governança |
@@ -313,17 +314,17 @@ Não se identificou contradição estratégica material entre as diretrizes expl
 
 ## 13. Próximos passos e condição de aprovação
 
-1. Recuperar PROJECT.md e planejamento central original ou registrar decisão humana explícita de reconstrução, com lacunas e fontes.
+1. DP-17 foi aprovada em 15/12/2026: adotar MASTER_PLAN v0.1 como referência estratégica principal. O planejamento central histórico não foi recuperado; registrar a lacuna sem presumir reconstrução ou equivalência.
 2. Realizar auditoria documental geral confrontando requisitos, versões, ADRs, contratos, gates e perfil editorial.
 3. Resolver I01–I16 e MP-I01–08 por prioridade; ratificar A01–A06 e aprovações adicionais pertinentes.
-4. Registrar baseline em Git, preservar versões e atualizar referências cruzadas. Só então promover o MASTER_PLAN mediante aprovação humana.
+4. Registrar a decisão e a hierarquia em Git, preservar versões e atualizar referências cruzadas. A adoção estratégica está aprovada; a baseline técnica integrada só poderá ser promovida após resolver as inconsistências críticas e ratificar as decisões pertinentes.
 5. Executar F1/F2 incrementalmente com mocks; não acionar APIs pagas antes de aprovação de orçamento, compatibilidade e controles. Avançar F3–F5 por gates e registrar evidências.
 6. Autorizar audiovisual e eventual SaaS apenas com resultados e decisão de negócio demonstráveis.
 
-**Parecer:** v0.1 é rascunho estratégico utilizável para revisão e alinhamento, não baseline definitiva. Nenhum documento anterior foi alterado. Nenhum teste de software, API, agente, renderização ou validação Mermaid foi executado; nenhuma métrica real foi coletada. A criação deste documento não comprova implementação, aprovação de ADR, desempenho, receita ou lançamento.
+**Parecer:** v0.1 foi adotado como referência estratégica principal em 15/12/2026 (DP-17). Essa aprovação não transforma as propostas internas em decisões técnicas ratificadas nem constitui baseline técnica integrada. O planejamento central histórico permanece não recuperado. Nenhum teste de software, API, agente, renderização ou validação Mermaid foi executado; nenhuma métrica real foi coletada. A adoção documental não comprova implementação, desempenho, receita ou lançamento.
 
 ### Histórico de versões
 
 | Versão | Data | Alteração | Aprovação |
 |---|---|---|---|
-| v0.1 | 30/11/2026 | Consolidação estratégica, inventário, indicadores e registro de decisões | Pendente de auditoria geral e aprovação humana |
+| v0.1 | 30/11/2026 | Consolidação estratégica, inventário, indicadores e registro de decisões | Adoção como referência estratégica principal aprovada em 15/12/2026 (DP-17); propostas técnicas internas permanecem pendentes |

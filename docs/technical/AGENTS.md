@@ -3,10 +3,10 @@
 | Campo | Valor |
 |---|---|
 | Documento | AGENTS.md |
-| Versão | 0.1.0 |
-| Data | 27/11/2026 |
-| Status | Proposta para aprovação |
-| Referência técnica | ARCHITECTURE.md v0.1.0 |
+| Versão | 0.2.0 |
+| Data | 15/12/2026 |
+| Status | Proposta para ratificação; alinhada à hierarquia DP-17, sem aprovação automática de decisões técnicas |
+| Referência técnica | ARCHITECTURE.md v0.2.0 (proposta); MASTER_PLAN.md v0.1 (DP-17); PROJECT.md v0.2.1 |
 
 ## 1. Finalidade e escopo
 
@@ -162,7 +162,7 @@ Aplicar a todos os agentes editoriais, combinando estas regras com a instrução
 
 ## 10. Comunicação e contratos
 
-Comunicação interna por serviços Python e artefatos persistidos; não criar endpoints HTTP entre agentes no MVP. O OpenAI Agents SDK é acessado por adaptador, com ferramentas restritas por papel. O orquestrador controla chamadas; agentes não iniciam loops de conversação entre si.
+Comunicação interna por serviços Python e artefatos persistidos; não criar endpoints HTTP entre agentes no MVP. A integração com SDK/provedor de agentes permanece candidata. Se e quando aprovada (A03), será acessada por adaptador, com ferramentas restritas por papel; os mocks devem funcionar sem SDK ou chamadas pagas. O orquestrador controla chamadas; agentes não iniciam loops de conversação entre si.
 
 ```mermaid
 flowchart TD
@@ -233,8 +233,8 @@ Aplicar privilégio mínimo; chaves em ambiente privado; bloquear injeção de p
 
 ## 12. Falhas, custos e recuperação
 
-- Erros transitórios: até duas novas tentativas por tarefa, conforme arquitetura; aplicar espera progressiva no worker. Erro permanente ou orçamento esgotado: interromper e registrar motivo.
-- Revisão: até duas rodadas automáticas de correção após o primeiro parecer. Persistindo problemas, marcar needs_manual_review. Não reiniciar contador apenas por mudança de agente.
+- Política proposta, pendente de A02: até duas novas tentativas por tarefa para erros transitórios, com espera progressiva; erro permanente ou orçamento esgotado interrompe a execução.
+- Política proposta, pendente de A02: até duas rodadas automáticas de correção após o primeiro parecer. Persistindo problemas, encaminhar para revisão manual. Esses limites não são regras aprovadas nem implementadas. Não reiniciar contador apenas por mudança de agente.
 - Saída inválida: validar com Pydantic e reparar dentro do limite de tentativas; não aceitar JSON incompleto como sucesso.
 - Reservar custo estimado antes de chamada; registrar uso real, moeda e custo estimado; valores indisponíveis permanecem nulos. Respeitar limites por execução e mês; suspender quando custo não puder ser limitado com segurança.
 - Fixar versões do perfil, instrução, schema e configuração por run. Registrar modelo, tentativas, latência, dependências e erros sem expor dados sensíveis. Reutilizar artefatos válidos quando autorizado.
@@ -303,11 +303,13 @@ Estrutura proposta dentro dos módulos já definidos no ARCHITECTURE.md. Funçõ
 
 ## 16. Ordem de implementação e decisões pendentes
 
-1. Definir schemas, perfil editorial e testes de validação.
-2. Implementar adaptadores e pesquisador; validar qualidade e custo.
-3. Implementar roteirista e estimativa de duração.
-4. Implementar revisor e casos de regressão.
-5. Integrar orquestrador, persistência, aprovações e storyboard; validar fluxo completo.
-6. Medir produção manual versus MVP antes de adicionar agentes de audiovisual.
+A sequência abaixo operacionaliza a diretriz aprovada de priorizar contratos, persistência e mocks antes de integrações pagas. O detalhamento e as tecnologias continuam sujeitos à ratificação A01/A04.
 
-Decisões propostas que requerem ratificação: rubrica de 80%, nomes adicionais de campos, versão dos schemas, provedor de pesquisa, modelos de IA, velocidade de narração, limites monetários e política de licenciamento. As ferramentas futuras são candidatas, não integrações já habilitadas. A íntegra do PROJECT.md não estava disponível; alinhamento feito com ARCHITECTURE.md e diretrizes editoriais conhecidas. Não foram realizados testes de compatibilidade, validação de APIs ou implementação de agentes. Próximo documento sugerido: WORKFLOW.md, com transições, eventos, aprovações e cenários de recuperação detalhados.
+1. Definir contratos e schemas versionados (Briefing, Research, Script, Review, Storyboard, Approval e envelope de tarefa), incluindo campos obrigatórios, enums e testes de validação.
+2. Definir persistência, migrações, repositórios, versionamento imutável, dependências de artefatos e registro de aprovações/eventos.
+3. Implementar orquestração determinística, worker local e fluxo ponta a ponta com mocks dos três agentes e do serviço de storyboard.
+4. Implementar limites, segurança, idempotência, recuperação e testes de falhas; validar H1/H2 e invalidação de dependências.
+5. Somente após orçamento e provedor aprovados (A03), conectar adaptadores reais e substituir mocks gradualmente, começando pelo pesquisador; registrar custos, erros e evidências.
+6. Medir produção manual versus assistida antes de adicionar agentes de audiovisual.
+
+Decisões propostas que requerem ratificação: rubrica de 80%, nomes adicionais de campos, versão dos schemas, provedor de pesquisa, modelos de IA, velocidade de narração, limites monetários e política de licenciamento. As ferramentas futuras são candidatas, não integrações já habilitadas. PROJECT.md v0.2.1 está disponível no repositório e sua hierarquia foi definida pela DP-17. O planejamento central histórico anterior não foi recuperado; a adoção do MASTER_PLAN v0.1 não representa reconstrução ou equivalência. O alinhamento deve seguir as versões atuais dos documentos, sem presumir conteúdo ausente. Não foram realizados testes de compatibilidade, validação de APIs ou implementação de agentes. Próximo documento sugerido: WORKFLOW.md, com transições, eventos, aprovações e cenários de recuperação detalhados.
