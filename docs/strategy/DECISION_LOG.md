@@ -68,3 +68,34 @@ Permanecem pendentes, conforme a auditoria geral:
 5. Ratificar ADRs e aprovar a baseline técnica integrada antes da implementação oficial.
 
 **Nota de execução:** este registro e sua aprovação não comprovam implementação, execução de testes, compatibilidade de bibliotecas, uso de APIs, desempenho ou validação de produto.
+
+## DP-18 — Aprovação da direção técnica inicial do MVP (A01)
+
+**Status: APROVADA**
+
+- **Decisão:** aprovar a proposta A01 como direção técnica inicial do MVP do Reflexos AI Studio.
+- **Data da aprovação:** 16/12/2026.
+- **Autoridade:** aprovação expressa do responsável humano do projeto.
+- **Arquitetura:** monólito modular.
+- **Backend:** Python com FastAPI.
+- **Persistência inicial:** SQLite.
+- **Execução de tarefas:** um worker local.
+- **Agentes:** Pesquisador, Roteirista e Revisor.
+- **Orquestração:** determinística; nenhum agente LLM terá autoridade para controlar livremente os demais.
+- **Storyboard:** serviço independente, não um quarto agente.
+- **Aprovações humanas:** H1 para roteiro e H2 para storyboard.
+- **Limite de integração:** integrações pagas somente após contratos, persistência, mocks, controles e testes pertinentes, além de autorização humana e orçamento aprovado.
+- **Resultado pretendido do MVP:** pesquisa fundamentada, roteiro revisado e storyboard exportável. Edição e publicação automáticas permanecem fora do MVP inicial.
+
+### Justificativa
+
+A direção prioriza simplicidade operacional, separação clara de responsabilidades, previsibilidade, rastreabilidade e baixo custo inicial. O monólito modular evita a complexidade prematura de microsserviços; SQLite reduz a infraestrutura necessária; o worker separa tarefas demoradas do atendimento da aplicação; agentes especializados tornam a qualidade mais verificável; a orquestração determinística mantém o fluxo sob controle; e os gates humanos preservam a responsabilidade editorial.
+
+### Limites da aprovação
+
+Esta decisão aprova a direção arquitetural, não constitui aprovação da baseline técnica integrada nem comprova implementação. Permanecem pendentes as definições detalhadas de contratos, schemas, persistência, segurança, política de falhas/retries, custos, provedores, testes e critérios de aceite. Esses itens serão tratados nas decisões e etapas seguintes da Fase 0.
+
+### Próxima decisão
+
+A02 — política de falhas, tentativas, idempotência, retomada e recuperação. A aprovação de A01 não antecipa nem aprova A02.
+
